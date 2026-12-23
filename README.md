@@ -887,3 +887,9 @@ dans les journaux ; messages d'erreur sans détail technique ; licence revérifi
   ce calendrier, et le « jour » est le jour UTC : un match à 23 h 30 UTC est déjà celui du lendemain à Lagos (UTC+1).
 - Les conditions du site (`/conditions`) décrivent le service tel qu'il est ; les conditions générales de vente, les
   mentions légales et la politique de remboursement doivent être relues par un juriste avant de vendre à grande échelle.
+
+## Paiement manuel provisoire (panne PayDunya)
+
+La page de paiement affiche les numéros Mobile Money de `config.py` à la place du formulaire PayDunya, et aucune facture n'est créée.
+Après avoir vérifié l'argent reçu sur le téléphone, créer la clé avec `python generate_keys.py`.
+Pour revenir à PayDunya : variable `PAIEMENT_MANUEL=0` sur le service de paiement.

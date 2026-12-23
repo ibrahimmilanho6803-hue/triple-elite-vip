@@ -139,6 +139,10 @@ def create_app(lm=None, paydunya=None, send_license=None, test_emails=None):
                                accepted=accepted, test_mode=paydunya.configured and paydunya.test_mode)
         return page, status
 
+    def render_manual():
+        return render_template("paiement_manuel.html", plans=list(PLANS.values()),
+                               numbers=config.MANUAL_PAYMENT_NUMBERS, delay_hours=config.MANUAL_PAYMENT_DELAY_HOURS)
+
     def render_result(state, status=200, **context):
         return render_template("succes.html", state=state, **context), status
 
@@ -148,6 +152,8 @@ def create_app(lm=None, paydunya=None, send_license=None, test_emails=None):
 
     @app.get("/paiement")
     def paiement():
+        if config.MANUAL_PAYMENT:
+            return render_manual()
         selected = request.args.get("plan")
         selected = selected if selected in PLANS else DEFAULT_PLAN
         email = normalize_email(request.args.get("email"))[:254]
@@ -166,6 +172,9 @@ def create_app(lm=None, paydunya=None, send_license=None, test_emails=None):
 
     @app.post("/payer")
     def payer():
+        # Page restée ouverte depuis avant la panne : aucune facture, retour aux instructions.
+        if config.MANUAL_PAYMENT:
+            return redirect(url_for("paiement"), code=303)
         plan_key = request.form.get("plan")
         email = normalize_email(request.form.get("email"))[:254]
         selected = plan_key if plan_key in PLANS else DEFAULT_PLAN

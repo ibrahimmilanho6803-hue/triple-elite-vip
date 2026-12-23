@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Abonnement – Triple Elite VIP{% endblock %}
+
+{% set active_nav = "abonnement" %}
+
+{% block main %}
+<div class="container section">
+  <div class="section__head">
+    <h1 class="h2">Choisis ton abonnement</h1>
+    <p class="lead">Prix en FCFA, paiement unique, sans renouvellement automatique.</p>
+  </div>
+
+  <div class="notice notice--info pay__notice" role="note">
+    <p><strong>Le paiement en ligne est momentanément en panne.</strong> Tu peux quand même t’abonner en envoyant le montant par Mobile Money, en suivant les étapes ci-dessous.</p>
+  </div>
+
+  <div class="panel pay__notice">
+    <h2 class="pay__heading">1. Choisis ton offre</h2>
+    <ul class="pay__list">
+      {% for p in plans %}
+      <li><strong>{{ p.label }}</strong> ({{ p.access }})&nbsp;: <strong>{{ p.fcfa_label }}</strong></li>
+      {% endfor %}
+    </ul>
+
+    <h2 class="pay__heading">2. Envoie le montant</h2>
+    <ul class="pay__list">
+      {% for service, number in numbers %}
+      <li>{{ service }}&nbsp;: <strong>{{ number|replace(" ", "\u00a0") }}</strong></li>
+      {% endfor %}
+    </ul>
+    <p class="small muted">Ce sont des numéros de Côte d’Ivoire. Tu es dans un autre pays&nbsp;? Écris-nous avant d’envoyer de l’argent. Ne donne jamais ton code secret à personne.</p>
+
+    <h2 class="pay__heading">3. Écris-nous</h2>
+    <p>Envoie un e-mail à <a href="mailto:{{ seller_email }}?subject=Abonnement%20Triple%20Elite%20VIP">{{ seller_email }}</a> avec&nbsp;:</p>
+    <ul class="pay__list">
+      <li>ton adresse e-mail (celle avec laquelle tu te connecteras)</li>
+      <li>le numéro qui a payé</li>
+      <li>l’offre choisie et la référence du transfert</li>
+    </ul>
+    <p>Après vérification du paiement, ta clé de licence t’est envoyée par e-mail, sous {{ delay_hours }}&nbsp;heures au plus.</p>
+  </div>
+
+  <p class="small muted">En envoyant le paiement, tu confirmes avoir 18&nbsp;ans ou plus et avoir lu les <a href="{{ conditions_url }}">conditions</a>. Tu demandes l’accès immédiat à ton abonnement&nbsp;: une fois ta clé remise, tu renonces à ton droit de rétractation.</p>
+  <p class="small muted">Nos pronostics sont des estimations statistiques, jamais une garantie de gain.</p>
+</div>
+{% endblock %}
