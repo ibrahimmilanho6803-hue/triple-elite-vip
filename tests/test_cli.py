@@ -287,3 +287,15 @@ def test_repartir_de_zero_supprimer_puis_recreer_ouvre_la_connexion_au_site(monk
 def test_menu_sans_base_de_donnees(monkeypatch, capsys):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     assert generate_keys.main() == 2 and "DATABASE_URL" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("answer, days", [("7j", 7), (" 7 J ", 7), ("1", 30), ("12", 365)])
+def test_duree_demandee_pass_7_jours_ou_mois(monkeypatch, answer, days):
+    monkeypatch.setattr("builtins.input", lambda prompt="": answer)
+    assert generate_keys.ask_duration()[1] == days
+
+
+@pytest.mark.parametrize("answer", ["", "0", "7 mois", "40", "8j"])
+def test_duree_invalide_refusee(monkeypatch, answer):
+    monkeypatch.setattr("builtins.input", lambda prompt="": answer)
+    assert generate_keys.ask_duration() is None

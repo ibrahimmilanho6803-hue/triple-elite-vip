@@ -35,12 +35,17 @@ def ask_email(prompt):
     return email
 
 
-def ask_months():
-    raw = input("Durée en mois (1 = 30 jours, 12 = un an) : ").strip()
+def ask_duration():
+    """Durée choisie : (mois, jours exacts, libellé), ou None. Le pass de 7 jours compte pour un mois dans la colonne
+    « duree », comme à l'achat sur le site (paiement.PLANS)."""
+    raw = input("Durée : 7j = pass 7 jours, sinon un nombre de mois (1 = 30 jours, 12 = un an) : ").strip().lower()
+    if raw.replace(" ", "") in ("7j", "7jours"):
+        return 1, 7, "7 jours"
     if not raw.isdigit() or not 1 <= int(raw) <= 36:
-        print("Durée invalide : entre un nombre de mois entre 1 et 36.")
+        print("Durée invalide : tape 7j, ou un nombre de mois entre 1 et 36.")
         return None
-    return int(raw)
+    months = int(raw)
+    return months, duration_days(months), f"{months} mois ({duration_days(months)} jours)"
 
 
 def describe(lic):
@@ -125,19 +130,20 @@ def main():
         choice = input("\nChoix : ").strip()
 
         if choice == "1":
-            email, months = ask_email("E-mail du client : "), None
+            email, duration = ask_email("E-mail du client : "), None
             if email:
-                months = ask_months()
-            if email and months:
+                duration = ask_duration()
+            if email and duration:
+                months, days, label = duration
                 try:
-                    info = lm.issue_license(email, months)
+                    info = lm.issue_license(email, months, days=days)
                 except Exception as exc:                     # base injoignable : ne jamais faire croire que c'est fait
                     print(f"Échec, rien n'a été enregistré : {exc}")
                     continue
                 print("\nLicence prolongée." if info["renewed"] else "\nLicence créée.")
                 print(f"   E-mail : {email}")
                 print(f"   Clé    : {info['key']}")
-                print(f"   Durée  : {months} mois ({duration_days(months)} jours)")
+                print(f"   Durée  : {label}")
                 print(f"   Valable jusqu'au {info['expires'].strftime('%d/%m/%Y')}")
                 offer_email(email, info)
 

@@ -891,5 +891,5 @@ dans les journaux ; messages d'erreur sans détail technique ; licence revérifi
 ## Paiement manuel provisoire (panne PayDunya)
 
 La page de paiement affiche les numéros Mobile Money de `config.py` à la place du formulaire PayDunya, et aucune facture n'est créée.
-Après avoir vérifié l'argent reçu sur le téléphone, créer la clé avec `python generate_keys.py`.
+Après avoir vérifié l'argent reçu sur le téléphone, créer la clé avec `python generate_keys.py` (durée : `7j` pour le pass de 7 jours, sinon un nombre de mois).
 Pour revenir à PayDunya : variable `PAIEMENT_MANUEL=0` sur le service de paiement.
